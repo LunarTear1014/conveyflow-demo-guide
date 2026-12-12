@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the ConveyFlow demo</title>
+<meta name="description" content="A guided tour of the ConveyFlow demo: logins, a 5-step walkthrough, videos and what is simulated. Synthetic data only; not legal advice.">
+<meta name="theme-color" content="#f6f7f4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#16221f;--muted:#4a5a56;--line:#dde2dc;--accent:#0f5e55;--accent-d:#0a453e;--tint:#e4f0ed;--r:12px;--wrap:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:12px}
+h3{font-size:1.1rem;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);max-width:62ch;font-size:1.1rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid #e08a00;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+header.top{padding:20px 0}
+.brand{font-weight:600;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.hero{border-top:0;padding:24px 0 72px}
+.hero h1{margin:24px 0 16px;max-width:14ch}
+.eyebrow{font:500 .8rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+.btn.primary{background:var(--accent);color:#fff;font-size:1.1rem;min-height:58px;padding:0 36px}
+.btn.primary:hover{background:var(--accent-d);transform:translateY(-2px)}
+.btn.primary:active{transform:translateY(0)}
+.btn.ghost{color:var(--accent);border:1.5px solid var(--accent)}
+.btn.ghost:hover{background:var(--tint)}
+.frame{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0d1815;box-shadow:0 20px 50px -20px rgba(15,40,35,.35)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0d1815}
+.frame.sm{border-radius:10px;box-shadow:none;margin-bottom:14px}
+.dur{font:500 .8rem 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:28px}
+.badge{display:inline-block;font:600 .75rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px;vertical-align:2px}
+.b0{background:#dcebe8;color:#0a453e}.b1{background:#fbebc8;color:#6b4300}.b2{background:#dde6f7;color:#1f3d7a}.b3{background:#e9e9e4;color:#35413e}
+.field{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin-top:10px}
+.fl{grid-column:1/-1;font-size:.8rem;color:var(--muted);font-weight:500}
+.field code{font:400 .74rem 'JetBrains Mono',monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;white-space:nowrap;min-width:0;grid-column:1/-1}
+.field .copy{grid-column:1/-1;justify-self:start}
+.copy{font:600 .85rem Inter,sans-serif;min-height:44px;min-width:76px;border-radius:8px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.copy:hover{background:var(--tint)}
+.copy.done{background:var(--accent);color:#fff}
+.warn{margin-top:24px;padding:14px 18px;border-left:4px solid var(--accent);background:var(--tint);border-radius:8px}
+.tip{margin:24px 0 8px;padding:14px 18px;border-left:4px solid #c27a00;background:#fdf3dc;border-radius:8px}
+ol.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:28px}
+.step{display:grid;grid-template-columns:48px 1fr;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 1.2rem Fraunces,serif}
+.note{background:#fdf3dc;border-radius:8px;padding:10px 14px}
+.shots{display:grid;gap:14px;margin-top:16px}
+.shots.n2{grid-template-columns:1fr 1fr}
+.shot{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;display:block;transition:transform .15s}
+.shot:hover{transform:translateY(-2px)}
+.shot img{display:block;width:100%;height:auto}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.vid{display:flex;flex-direction:column}
+.vid p{color:var(--muted);flex:1}
+.link{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.vid{scroll-margin-top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.caveat{color:var(--muted);margin-top:16px}
+ul.real{padding-left:22px;max-width:70ch}ul.real li{margin-bottom:10px}
+.stack{margin-top:24px;font:400 .9rem 'JetBrains Mono',monospace;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+footer{background:#16221f;color:#dfe8e5;padding:44px 0;margin-top:0}
+footer p{margin:0 0 6px}footer .small{color:#a9bbb6;font-size:.9rem}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(10,20,18,.85)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:8px;background:#fff}
+dialog button{display:block;margin:0 0 8px auto;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 1rem Inter;cursor:pointer}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.field code{white-space:normal;overflow-wrap:anywhere;font-size:.82rem}
+body{font-size:16px}.wrap{padding:0 18px}section{padding:52px 0}
+.grid3,.vgrid,.shots.n2{grid-template-columns:1fr}
+.step{grid-template-columns:1fr;padding:18px;gap:12px}
+.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#logins">Skip to logins</a>
+<header class="top"><div class="wrap"><span class="brand">Convey<span>Flow</span></span></div></header>
+<main>
+<section class="hero" id="top"><div class="wrap">
+<p class="eyebrow">Interactive demo guide</p>
+<h1>Try the ConveyFlow demo</h1>
+<p class="lede">ConveyFlow is a staff-only review tool for residential conveyancing document packs (England &amp; Wales buyer-side freehold). Staff upload the seller's contract pack; AI reads it and links every finding to the cited page; humans review and sign off.</p>
+<div class="actions"><a class="btn primary" href="https://conveyflow-web-888168445606.europe-west2.run.app" target="_blank" rel="noopener">Open the demo<span class="sr"> (opens in new tab)</span></a><a class="btn ghost" href="#trailer">Watch the trailer</a></div>
+<div class="frame" id="trailer"><video controls preload="none" playsinline poster="videos/posters/trailer.jpg" aria-label="ConveyFlow trailer (1:15)"><source src="videos/trailer.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+<p class="caveat">Trailer, 1:15, voice-over.</p>
+</div></section>
+
+<section id="logins"><div class="wrap">
+<h2>Logins</h2>
+<p class="lede">Three roles in the same synthetic demo firm. Signup is disabled, so use these accounts.</p>
+<div class="grid3">
+<article class="card role"><span class="badge b0">Admin</span><p>Supervisor: creates matters and oversees the caseload</p><div class="field"><span class="fl">Email</span><code id="e0">firm_admin@demo.conveyflow.invalid</code><button type="button" class="copy" data-target="e0" aria-label="Copy email">Copy</button></div><div class="field"><span class="fl">Password</span><code id="p0">v4yDGXEMpC-HchwwtVvhQV05SZiHFDoQ</code><button type="button" class="copy" data-target="p0" aria-label="Copy password">Copy</button></div></article>
+<article class="card role"><span class="badge b1">Assistant</span><p>Does the repeated checking: confirms extracted facts against the source page</p><div class="field"><span class="fl">Email</span><code id="e1">assistant@demo.conveyflow.invalid</code><button type="button" class="copy" data-target="e1" aria-label="Copy email">Copy</button></div><div class="field"><span class="fl">Password</span><code id="p1">d6YoCVmXPbMsvsJRSdHRsThVCb8w2YCh</code><button type="button" class="copy" data-target="p1" aria-label="Copy password">Copy</button></div></article>
+<article class="card role"><span class="badge b2">Conveyancer</span><p>Decides findings and signs off the assistant's work</p><div class="field"><span class="fl">Email</span><code id="e2">conveyancer@demo.conveyflow.invalid</code><button type="button" class="copy" data-target="e2" aria-label="Copy email">Copy</button></div><div class="field"><span class="fl">Password</span><code id="p2">sbl0Es0dJ-YQAY97zDUB-Ks9JqcWoLeo</code><button type="button" class="copy" data-target="p2" aria-label="Copy password">Copy</button></div></article>
+</div>
+<p class="warn">These are shared synthetic demo accounts holding synthetic data only. Never upload real client documents.</p>
+</div></section>
+
+<section id="steps"><div class="wrap">
+<h2>Try this in 5 steps</h2>
+<p class="lede">Follow matter UX-SIGNOFF-1245, 21 Workflow Close, through three roles.</p>
+<p class="tip"><strong>Tip:</strong> the hosted demo is slow. Allow 10-20 s after sign-in and after opening a page; skeleton bars and zero counts mean it is still loading.</p>
+<ol class="steps">
+<li class="step"><div class="num" aria-hidden="true">1</div><div class="sbody"><h3><span class="badge b0">Admin</span> See the caseload</h3><p>Sign in as Admin. The Caseload shows every matter with stage and gate charts; <b>New matter</b> is top right. Click the address <b>21 Workflow Close</b> (UX-SIGNOFF-1245) to open it on the Overview tab.</p><div class="shots n2"><button type="button" class="shot" data-full="assets/01-admin-caseload.webp" aria-label="Enlarge: The Caseload page listing every matter with stage and gate charts"><img src="assets/01-admin-caseload.webp" alt="The Caseload page listing every matter with stage and gate charts" loading="lazy" width="1600" height="1000"></button><button type="button" class="shot" data-full="assets/02-matter-overview.webp" aria-label="Enlarge: The Overview tab of matter 21 Workflow Close"><img src="assets/02-matter-overview.webp" alt="The Overview tab of matter 21 Workflow Close" loading="lazy" width="1600" height="1000"></button></div></div></li>
+<li class="step"><div class="num" aria-hidden="true">2</div><div class="sbody"><h3><span class="badge b0">Admin</span> The document pack</h3><p>Open the <b>Documents</b> tab. <b>Drop PDFs here / Choose PDFs</b> adds a pack; the Document inventory lists each PDF with <b>Classify</b>, <b>Open PDF</b> and <b>View extracted information</b>.</p><div class="shots n1"><button type="button" class="shot" data-full="assets/03-documents-intake.webp" aria-label="Enlarge: The Documents tab with the Document inventory"><img src="assets/03-documents-intake.webp" alt="The Documents tab with the Document inventory" loading="lazy" width="1600" height="1000"></button></div></div></li>
+<li class="step"><div class="num" aria-hidden="true">3</div><div class="sbody"><h3><span class="badge b1">Assistant</span> Check a fact against its source</h3><p>Sign out, sign in as Assistant, open the same matter &gt; <b>Documents</b> &gt; <b>View extracted information</b>. Click <b>Page 1</b> to see the cited page, then <b>Confirm value</b> on a fact (e.g. Buyer). Confirming sends it to the conveyancer for sign-off.</p><p class="note"><strong>Note:</strong> <b>Confirm value</b> saves immediately. Step 5 needs at least one confirmed fact awaiting sign-off, so do this step first.</p><div class="shots n2"><button type="button" class="shot" data-full="assets/04-assistant-fact.webp" aria-label="Enlarge: Extracted facts with Confirm value buttons"><img src="assets/04-assistant-fact.webp" alt="Extracted facts with Confirm value buttons" loading="lazy" width="1600" height="1000"></button><button type="button" class="shot" data-full="assets/04b-assistant-source-page.webp" aria-label="Enlarge: The cited source PDF page shown beside the fact"><img src="assets/04b-assistant-source-page.webp" alt="The cited source PDF page shown beside the fact" loading="lazy" width="1600" height="1000"></button></div></div></li>
+<li class="step"><div class="num" aria-hidden="true">4</div><div class="sbody"><h3><span class="badge b3">Any role</span> Evidence-linked findings</h3><p>Open the <b>Comparison</b> tab (one row per check, one column per document), click <b>C17 Seller</b> to open the finding: the outcome, the evidence and the source PDF page with the text highlighted. Decision bar: <b>Accept as issue</b> / <b>Dismiss</b> / <b>Needs evidence</b> / <b>Resolve issue</b> / <b>Create task</b> (conveyancer/admin only).</p><div class="shots n2"><button type="button" class="shot" data-full="assets/05-comparison.webp" aria-label="Enlarge: The Comparison grid, one row per check and one column per document"><img src="assets/05-comparison.webp" alt="The Comparison grid, one row per check and one column per document" loading="lazy" width="1600" height="1000"></button><button type="button" class="shot" data-full="assets/06-finding-evidence.webp" aria-label="Enlarge: A finding showing outcome, evidence and the highlighted source page"><img src="assets/06-finding-evidence.webp" alt="A finding showing outcome, evidence and the highlighted source page" loading="lazy" width="1600" height="1000"></button></div></div></li>
+<li class="step"><div class="num" aria-hidden="true">5</div><div class="sbody"><h3><span class="badge b2">Conveyancer</span> Sign off</h3><p>Sign in as Conveyancer. Review queue shows <b>Awaiting my sign-off</b>; on the matter Overview the Sign-off panel lists the assistant's confirmations with <b>Approve selected</b> and <b>Return selected</b>.</p><div class="shots n2"><button type="button" class="shot" data-full="assets/07-conveyancer-signoff.webp" aria-label="Enlarge: The Sign-off panel listing the assistant's confirmations"><img src="assets/07-conveyancer-signoff.webp" alt="The Sign-off panel listing the assistant's confirmations" loading="lazy" width="1600" height="1000"></button><button type="button" class="shot" data-full="assets/08-queue.webp" aria-label="Enlarge: The Review queue with Awaiting my sign-off"><img src="assets/08-queue.webp" alt="The Review queue with Awaiting my sign-off" loading="lazy" width="1600" height="1000"></button></div></div></li>
+</ol>
+</div></section>
+
+<section id="videos"><div class="wrap">
+<h2>Videos</h2>
+<p class="lede">Caseload walkthrough (1:47, voice-over and captions), then seven short role videos.</p>
+<div class="frame" id="walkthrough" style="margin-top:24px"><video controls preload="none" playsinline poster="videos/posters/walkthrough.jpg" aria-label="Caseload walkthrough (1:47)"><source src="videos/walkthrough.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+<div class="vgrid">
+<article class="card vid" id="video-1"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-01.jpg" aria-label="1. Assistant prepares, conveyancer signs off"><source src="videos/video-01.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>1. Assistant prepares, conveyancer signs off <span class="dur">3:57</span></h3><p>How the assistant's checking flows to conveyancer sign-off.</p></article>
+<article class="card vid" id="video-2"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-02.jpg" aria-label="2. Conveyancer returns work to the assistant"><source src="videos/video-02.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>2. Conveyancer returns work to the assistant <span class="dur">1:23</span></h3><p>The conveyancer sends work back for another look.</p></article>
+<article class="card vid" id="video-3"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-03.jpg" aria-label="3. Supervisor (admin) oversight"><source src="videos/video-03.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>3. Supervisor (admin) oversight <span class="dur">1:21</span></h3><p>The admin's view across the whole caseload.</p></article>
+<article class="card vid" id="video-4"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-04.jpg" aria-label="4. Evidence review of a finding"><source src="videos/video-04.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>4. Evidence review of a finding <span class="dur">1:14</span></h3><p>Open a finding and check it against the source page.</p></article>
+<article class="card vid" id="video-5"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-05.jpg" aria-label="5. Pack intake"><source src="videos/video-05.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>5. Pack intake <span class="dur">1:10</span></h3><p>Drop PDFs and confirm document types.</p></article>
+<article class="card vid" id="video-6"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-06.jpg" aria-label="6. Final review workbench"><source src="videos/video-06.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>6. Final review workbench <span class="dur">1:57</span></h3><p>The conveyancer's final review screen.</p></article>
+<article class="card vid" id="video-7"><div class="frame sm"><video controls preload="none" playsinline poster="videos/posters/video-07.jpg" aria-label="7. Tasks on a phone"><source src="videos/video-07.mp4" type="video/mp4">Your browser cannot play this video.</video></div><h3>7. Tasks on a phone <span class="dur">1:32</span></h3><p>Follow-up tasks on a small screen.</p></article>
+</div>
+<p class="caveat">Videos were recorded on the local build; Final review and the AI assistant are hidden on the hosted demo.</p>
+</div></section>
+
+<section id="real"><div class="wrap">
+<h2>What's real and what's simulated</h2>
+<ul class="real">
+<li>All data is synthetic; never upload real client documents.</li>
+<li>No live HM Land Registry integration; the official title check is out of this release.</li>
+<li>AI (Document AI reading, Gemini narrative checks) gives suggestions only; every finding needs a human decision. Not legal advice; does not authorise exchange.</li>
+<li>Hosted on Google Cloud (Cloud Run, Cloud SQL, Document AI EU), europe-west2.</li>
+</ul>
+<p class="stack"><strong>Stack:</strong> React + TypeScript web app with Node BFF; Python FastAPI API and worker; PostgreSQL job queue.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Prepared for HKU LITE Tech Startup Law (LLAW3254 / DESN4002), December 2026</p>
+<p class="small">Not legal advice. All data in this demo is synthetic. <a href="https://drive.google.com/drive/folders/1BS4BUIf3vdrmA0BdxXBt9w2bGq24vugY" target="_blank" rel="noopener" style="color:#a9bbb6">Also on Google Drive<span class="sr"> (opens in new tab)</span></a></p>
+</div></footer>
+<dialog id="lb" aria-label="Enlarged screenshot"><button type="button" id="lbc">Close</button><img id="lbi" alt=""></dialog>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',async function(){
+var t=document.getElementById(b.dataset.target).textContent;
+try{await navigator.clipboard.writeText(t)}catch(e){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.target));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
+b.textContent='Copied';b.classList.add('done');b.setAttribute('role','status');
+setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1800)})});
+var lb=document.getElementById('lb'),li=document.getElementById('lbi');
+document.querySelectorAll('.shot').forEach(function(s){s.addEventListener('click',function(){var im=s.querySelector('img');li.src=s.dataset.full;li.alt=im.alt;lb.showModal()})});
+document.getElementById('lbc').addEventListener('click',function(){lb.close()});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+</script>
+</body>
+</html>
